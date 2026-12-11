@@ -201,12 +201,12 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .ind-in a:hover{color:var(--red)}
 
 /* abertura: atravessar o logo */
-.intro{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .5s}
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .5s;background:radial-gradient(circle at var(--gx,50%) var(--gy,42%),#2a0c0c 0%,#0d0707 38%,#060607 80%)}
 .intro.fim{opacity:0;pointer-events:none}
 .in-svg{position:absolute;inset:0;width:100%;height:100%}
 .zoom{animation:mergulha 1.85s 3.5s cubic-bezier(.85,0,.95,.35) both}
-.cara{animation:apaga .35s 3s ease both}
-.furo{opacity:0;animation:acende .35s 3s ease both}
+.cara{animation:apagaC .35s 3s ease both}
+.solido{opacity:0;animation:acende .35s 3s ease both}
 .pa{animation:daEsq .9s .4s cubic-bezier(.2,1,.3,1) both}
 .pb{animation:daCima .9s .55s cubic-bezier(.2,1,.3,1) both}
 .pc{animation:daBaixo .9s .7s cubic-bezier(.2,1,.3,1) both}
@@ -224,8 +224,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .pular:hover{background:#f3efe4;color:var(--ink)}
 @keyframes mergulha{to{transform:scale(7)}}
 @keyframes some{to{opacity:0}}
-@keyframes chega{to{transform:none}}
-@keyframes apaga{to{opacity:0}}
+@keyframes apagaC{to{opacity:0;visibility:hidden}}
 @keyframes apagaH{to{opacity:0;transform:translateY(10px)}}
 @keyframes acende{to{opacity:1}}
 @keyframes daEsq{from{transform:translateX(-90px);opacity:0}to{opacity:1}}
@@ -243,7 +242,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   html{scroll-behavior:auto;scroll-snap-type:none}
   .js .rv,.js .reveal-foto{opacity:1;transform:none;clip-path:none;transition:none}
   .prox,.folhear i{animation:none}
-  .js #folha{transform:none;animation:none}.intro{animation:none}
+  .intro{animation:none}
   .zoom,.cara,.furo,.pa,.pb,.pc,.ex,.hat,.varre,.in-txt,.in-nome span,.in-dt,.in-linha,.in-scan{animation:none!important}
   .in-nome span{transform:none}.in-dt{opacity:1}.cara,.in-txt{opacity:1}
   .btn,.op-v button,.moldura .ph,.np-foto .ph{transition:none}
@@ -275,16 +274,10 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
       <g id="lg"><use href="#lgA"/><use href="#lgB"/><use href="#lgC"/></g>
       <clipPath id="lgclip"><use href="#lg"/></clipPath>
       <linearGradient id="lgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="200" cy="300" r="600"><stop offset="0" stop-color="#2a0c0c"/><stop offset=".55" stop-color="#0d0707"/><stop offset="1" stop-color="#060607"/></radialGradient>
-      <mask id="mk" maskUnits="userSpaceOnUse" x="-30000" y="-30000" width="60000" height="60000">
-        <rect x="-30000" y="-30000" width="60000" height="60000" fill="#fff"/>
-        <g class="place"><use href="#lg" class="furo" fill="#000"/></g>
-      </mask>
     </defs>
     <g class="zoom" id="zoom">
-      <rect x="-30000" y="-30000" width="60000" height="60000" fill="#f3efe4"/>
-      <rect x="-30000" y="-30000" width="60000" height="60000" fill="url(#glow)" mask="url(#mk)"/>
       <g class="place">
+        <use href="#lg" class="solido" fill="#f3efe4"/>
         <g class="cara">
           <g><use href="#lg" class="ex" fill="#3a0706" style="transform:translate(7.70px,7.00px)"/><use href="#lg" class="ex" fill="#430807" style="transform:translate(7.15px,6.50px)"/><use href="#lg" class="ex" fill="#4d0907" style="transform:translate(6.60px,6.00px)"/><use href="#lg" class="ex" fill="#580a08" style="transform:translate(6.05px,5.50px)"/><use href="#lg" class="ex" fill="#640b09" style="transform:translate(5.50px,5.00px)"/><use href="#lg" class="ex" fill="#710d0a" style="transform:translate(4.95px,4.50px)"/><use href="#lg" class="ex" fill="#7f0f0b" style="transform:translate(4.40px,4.00px)"/><use href="#lg" class="ex" fill="#8e110c" style="transform:translate(3.85px,3.50px)"/><use href="#lg" class="ex" fill="#9d130d" style="transform:translate(3.30px,3.00px)"/><use href="#lg" class="ex" fill="#ad150e" style="transform:translate(2.75px,2.50px)"/><use href="#lg" class="ex" fill="#bd170f" style="transform:translate(2.20px,2.00px)"/><use href="#lg" class="ex" fill="#cc1a11" style="transform:translate(1.65px,1.50px)"/><use href="#lg" class="ex" fill="#d71d13" style="transform:translate(1.10px,1.00px)"/><use href="#lg" class="ex" fill="#e0201b" style="transform:translate(0.55px,0.50px)"/></g>
           <use href="#lgA" class="pa" fill="#fff"/>
@@ -410,12 +403,16 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     pgs.forEach(function(p){io.observe(p)});
   }else pgs.forEach(function(p){p.classList.add('in')});
   var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){marca();paralaxe();tk=false})},{passive:true});
+  var vis=[],phs=[].slice.call(document.querySelectorAll('.np-foto .ph,.moldura .ph'));
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target,i=vis.indexOf(el);if(e.isIntersecting){if(i<0){vis.push(el);el.style.willChange='transform'}}else if(i>=0){vis.splice(i,1);el.style.willChange=''}})},{rootMargin:'10% 0px'});
+    phs.forEach(function(el){io2.observe(el)});
+  }
   function paralaxe(){
     if(reduz)return;
-    document.querySelectorAll('.np-foto .ph,.moldura .ph').forEach(function(el){
-      var r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-      var d=((r.top+r.height/2)-innerHeight/2)/innerHeight;el.style.transform='translateY('+(d*-22).toFixed(1)+'px) scale(1.08)';
-    });
+    var H=innerHeight,r=[];
+    vis.forEach(function(el){r.push(el.parentNode.getBoundingClientRect())});
+    vis.forEach(function(el,k){var d=((r[k].top+r[k].height/2)-H/2)/H;el.style.transform='translate3d(0,'+(d*-22).toFixed(1)+'px,0) scale(1.08)'});
   }
   marca();paralaxe();addEventListener('resize',marca);
 
@@ -482,7 +479,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     [].forEach.call(svg.querySelectorAll('.place'),function(g){g.setAttribute('transform','translate('+tx+' '+ty+') scale('+k+')')});
     zoom.style.transformOrigin=(tx+62*k)+'px '+(ty+64*k)+'px';
-    var gl=$('glow');gl.setAttribute('cx',cx);gl.setAttribute('cy',cy);gl.setAttribute('r',Math.max(W,H)*.7);
+    intro.style.setProperty('--gx',cx+'px');intro.style.setProperty('--gy',cy+'px');
   }
   layout();
   function sai(rapido){
