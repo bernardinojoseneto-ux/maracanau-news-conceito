@@ -222,7 +222,9 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .in-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.9;animation:scan .9s .1s ease-in both}
 .pular{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 18px;border:2px solid rgba(243,239,228,.6);border-radius:999px;font:700 13px var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#f3efe4}
 .pular:hover{background:#f3efe4;color:var(--ink)}
-@keyframes mergulha{to{transform:scale(160)}}
+@keyframes mergulha{to{transform:scale(7)}}
+@keyframes some{to{opacity:0}}
+@keyframes chega{to{transform:none}}
 @keyframes apaga{to{opacity:0}}
 @keyframes apagaH{to{opacity:0;transform:translateY(10px)}}
 @keyframes acende{to{opacity:1}}
@@ -241,6 +243,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   html{scroll-behavior:auto;scroll-snap-type:none}
   .js .rv,.js .reveal-foto{opacity:1;transform:none;clip-path:none;transition:none}
   .prox,.folhear i{animation:none}
+  .js #folha{transform:none;animation:none}.intro{animation:none}
   .zoom,.cara,.furo,.pa,.pb,.pc,.ex,.hat,.varre,.in-txt,.in-nome span,.in-dt,.in-linha,.in-scan{animation:none!important}
   .in-nome span{transform:none}.in-dt{opacity:1}.cara,.in-txt{opacity:1}
   .btn,.op-v button,.moldura .ph,.np-foto .ph{transition:none}
@@ -279,6 +282,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
       </mask>
     </defs>
     <g class="zoom" id="zoom">
+      <rect x="-30000" y="-30000" width="60000" height="60000" fill="#f3efe4"/>
       <rect x="-30000" y="-30000" width="60000" height="60000" fill="url(#glow)" mask="url(#mk)"/>
       <g class="place">
         <g class="cara">
@@ -486,7 +490,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     intro.classList.add('fim');setTimeout(function(){intro.remove()},rapido?550:520);
   }
   $('pular').addEventListener('click',function(){sai(true)});
-  setTimeout(function(){sai(false)},reduz?900:5500);
+  setTimeout(function(){sai(false)},reduz?900:5200);
 })();
 </script>
 </body>
