@@ -200,36 +200,49 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .ind-in a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-top:2px solid var(--ink);font:700 18px var(--texto);text-decoration:none}
 .ind-in a:hover{color:var(--red)}
 
-/* abertura */
-.intro{position:fixed;inset:0;z-index:100;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");display:grid;place-items:center;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-.intro.sai{transform:translateY(-101%)}
-.folha{width:min(560px,88vw);display:grid;justify-items:center;gap:18px;text-align:center}
-.reg{height:0;width:100%;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding-top:3px;transform-origin:left;animation:traca .7s .15s cubic-bezier(.7,0,.2,1) both}
-.reg.r2{animation-delay:.3s}
-.i-data{font:600 13px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);clip-path:inset(0 100% 0 0);animation:digita .9s .6s steps(28,end) both}
-.carimbo{position:relative;width:min(40vw,170px);aspect-ratio:1;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;animation:carimba .5s .95s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 0 0 rgba(224,32,27,.5)}
-.carimbo svg{width:76%;height:76%}
-.carimbo::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--red);opacity:0;animation:onda .8s 1.35s ease-out both}
-.i-nome{display:grid;gap:0;font:400 clamp(54px,15vw,100px)/.92 var(--display);text-transform:uppercase}
-.i-nome span{display:block;overflow:hidden;padding-top:.18em;margin-top:-.18em}
-.i-nome span b{display:block;font-weight:400;transform:translateY(130%);animation:sobe .6s 1.5s cubic-bezier(.2,.9,.2,1) both}
-.i-nome span+span b{color:var(--red);animation-delay:1.65s}
-.i-sub{font:700 12px var(--texto);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fade .5s 2.05s both}
-.pular{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font:700 13px var(--texto);letter-spacing:.06em;text-transform:uppercase}
-@keyframes traca{from{transform:scaleX(0)}to{transform:none}}
-@keyframes digita{to{clip-path:inset(0)}}
-@keyframes carimba{0%{transform:scale(2.6) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:rotate(-3deg);opacity:1}}
-@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-@keyframes sobe{to{transform:none}}
+/* abertura: atravessar o logo */
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .5s}
+.intro.fim{opacity:0;pointer-events:none}
+.in-svg{position:absolute;inset:0;width:100%;height:100%}
+.zoom{animation:mergulha 1.85s 3.5s cubic-bezier(.85,0,.95,.35) both}
+.cara{animation:apaga .35s 3s ease both}
+.furo{opacity:0;animation:acende .35s 3s ease both}
+.pa{animation:daEsq .9s .4s cubic-bezier(.2,1,.3,1) both}
+.pb{animation:daCima .9s .55s cubic-bezier(.2,1,.3,1) both}
+.pc{animation:daBaixo .9s .7s cubic-bezier(.2,1,.3,1) both}
+.ex{animation:ext .8s 1.25s cubic-bezier(.2,.8,.2,1) both}
+.hat{animation:chapeu .7s 1.7s cubic-bezier(.3,1.6,.5,1) both}
+.varre{transform:translateX(-40px) skewX(-20deg);animation:varre .8s 2.05s ease-in-out both}
+.in-txt{position:absolute;left:0;right:0;bottom:max(9%,70px);text-align:center;display:grid;gap:10px;justify-items:center;color:#f3efe4;animation:apagaH .35s 3s ease both}
+.in-nome{font:400 clamp(40px,9vw,84px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;padding:.12em .1em 0}
+.in-nome span{display:inline-block;transform:translateY(120%);animation:sobeT .7s 2.2s cubic-bezier(.2,.9,.2,1) both}
+.in-nome span+span{color:var(--coral);animation-delay:2.32s}
+.in-dt{font:600 12px var(--texto);letter-spacing:.26em;text-transform:uppercase;color:#bdb8a8;opacity:0;animation:fade .6s 2.7s both}
+.in-linha{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);animation:enche 3.5s .1s linear both}
+.in-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.9;animation:scan .9s .1s ease-in both}
+.pular{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 18px;border:2px solid rgba(243,239,228,.6);border-radius:999px;font:700 13px var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#f3efe4}
+.pular:hover{background:#f3efe4;color:var(--ink)}
+@keyframes mergulha{to{transform:scale(160)}}
+@keyframes apaga{to{opacity:0}}
+@keyframes apagaH{to{opacity:0;transform:translateY(10px)}}
+@keyframes acende{to{opacity:1}}
+@keyframes daEsq{from{transform:translateX(-90px);opacity:0}to{opacity:1}}
+@keyframes daCima{from{transform:translateY(-90px);opacity:0}to{opacity:1}}
+@keyframes daBaixo{from{transform:translateY(90px);opacity:0}to{opacity:1}}
+@keyframes ext{from{transform:translate(0,0);opacity:0}to{opacity:1}}
+@keyframes chapeu{from{transform:translateY(-50px);opacity:0}to{opacity:1}}
+@keyframes varre{from{transform:translateX(-40px) skewX(-20deg)}to{transform:translateX(150px) skewX(-20deg)}}
+@keyframes sobeT{to{transform:none}}
 @keyframes fade{to{opacity:1}}
+@keyframes enche{to{transform:scaleX(1)}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(100vh)}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;scroll-snap-type:none}
   .js .rv,.js .reveal-foto{opacity:1;transform:none;clip-path:none;transition:none}
   .prox,.folhear i{animation:none}
-  .reg,.i-data,.carimbo,.carimbo::after,.i-nome span b,.i-sub{animation:none;opacity:1;transform:none;clip-path:none}
-  .carimbo::after{opacity:0}
-  .intro{transition:opacity .3s}.intro.sai{transform:none;opacity:0}
+  .zoom,.cara,.furo,.pa,.pb,.pc,.ex,.hat,.varre,.in-txt,.in-nome span,.in-dt,.in-linha,.in-scan{animation:none!important}
+  .in-nome span{transform:none}.in-dt{opacity:1}.cara,.in-txt{opacity:1}
   .btn,.op-v button,.moldura .ph,.np-foto .ph{transition:none}
 }
 </style>
@@ -251,15 +264,38 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 </svg>
 
 <div class="intro" id="intro" role="dialog" aria-label="Abertura">
+  <svg class="in-svg" id="inSvg" aria-hidden="true">
+    <defs>
+      <g id="lgA"><path d="M0 38C0 16 8 8 19 6V90L0 79Z"/></g>
+      <g id="lgB"><path fill-rule="evenodd" d="M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z"/></g>
+      <g id="lgC"><path d="M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z"/></g>
+      <g id="lg"><use href="#lgA"/><use href="#lgB"/><use href="#lgC"/></g>
+      <clipPath id="lgclip"><use href="#lg"/></clipPath>
+      <linearGradient id="lgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="200" cy="300" r="600"><stop offset="0" stop-color="#2a0c0c"/><stop offset=".55" stop-color="#0d0707"/><stop offset="1" stop-color="#060607"/></radialGradient>
+      <mask id="mk" maskUnits="userSpaceOnUse" x="-30000" y="-30000" width="60000" height="60000">
+        <rect x="-30000" y="-30000" width="60000" height="60000" fill="#fff"/>
+        <g class="place"><use href="#lg" class="furo" fill="#000"/></g>
+      </mask>
+    </defs>
+    <g class="zoom" id="zoom">
+      <rect x="-30000" y="-30000" width="60000" height="60000" fill="url(#glow)" mask="url(#mk)"/>
+      <g class="place">
+        <g class="cara">
+          <g><use href="#lg" class="ex" fill="#3a0706" style="transform:translate(7.70px,7.00px)"/><use href="#lg" class="ex" fill="#430807" style="transform:translate(7.15px,6.50px)"/><use href="#lg" class="ex" fill="#4d0907" style="transform:translate(6.60px,6.00px)"/><use href="#lg" class="ex" fill="#580a08" style="transform:translate(6.05px,5.50px)"/><use href="#lg" class="ex" fill="#640b09" style="transform:translate(5.50px,5.00px)"/><use href="#lg" class="ex" fill="#710d0a" style="transform:translate(4.95px,4.50px)"/><use href="#lg" class="ex" fill="#7f0f0b" style="transform:translate(4.40px,4.00px)"/><use href="#lg" class="ex" fill="#8e110c" style="transform:translate(3.85px,3.50px)"/><use href="#lg" class="ex" fill="#9d130d" style="transform:translate(3.30px,3.00px)"/><use href="#lg" class="ex" fill="#ad150e" style="transform:translate(2.75px,2.50px)"/><use href="#lg" class="ex" fill="#bd170f" style="transform:translate(2.20px,2.00px)"/><use href="#lg" class="ex" fill="#cc1a11" style="transform:translate(1.65px,1.50px)"/><use href="#lg" class="ex" fill="#d71d13" style="transform:translate(1.10px,1.00px)"/><use href="#lg" class="ex" fill="#e0201b" style="transform:translate(0.55px,0.50px)"/></g>
+          <use href="#lgA" class="pa" fill="#fff"/>
+          <use href="#lgB" class="pb" fill="#fff"/>
+          <use href="#lgC" class="pc" fill="#fff"/>
+          <g clip-path="url(#lgclip)"><rect class="varre" x="-30" y="-20" width="30" height="150" fill="url(#lgl)"/></g>
+          <g transform="translate(-2,-12) scale(.92)"><g class="hat"><path fill="#d3201a" d="M14 46C8 16 32 -4 62 3C80 7 94 20 98 33L22 54Z"/><path d="M14 52L96 31" stroke="#c9ccd3" stroke-width="18" stroke-linecap="round"/><path d="M14 52L96 31" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="12" cy="53" r="10" fill="#fff" stroke="#c9ccd3" stroke-width="2"/></g></g>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div class="in-scan"></div>
+  <div class="in-txt"><h1 class="in-nome"><span>Maracanaú</span> <span>News</span></h1><p class="in-dt" id="i-data"></p></div>
+  <div class="in-linha"></div>
   <button type="button" class="pular" id="pular">Pular</button>
-  <div class="folha">
-    <div class="reg r1"></div>
-    <p class="i-data" id="i-data"></p>
-    <div class="carimbo"><svg viewBox="-8 -14 116 122" aria-hidden="true"><use href="#mono"/></svg></div>
-    <h1 class="i-nome"><span><b>Maracanaú</b></span><span><b>News</b></span></h1>
-    <p class="i-sub">Edição de hoje</p>
-    <div class="reg r2"></div>
-  </div>
 </div>
 
 <header class="cab">
@@ -436,10 +472,21 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   $('monta').addEventListener('submit',function(e){e.preventDefault();if($('a-h').value)return;var l=$('a-l').value.trim(),o=$('a-o').value.trim(),p=$('a-p').value.trim(),c=$('a-c').value.trim();if(!l||!o||!c){$('a-e').textContent='Preencha o nome da loja, a oferta e o WhatsApp.';return}$('a-e').textContent='';window.open('https://wa.me/?text='+encodeURIComponent('Quero anunciar no Maracanaú News\nTipo: '+tipo+'\nLoja: '+l+'\nOferta: '+o+(p?'\nPreço: '+p:'')+'\nContato: '+c),'_blank','noopener')});prev();
 
   /* abertura */
-  var intro=$('intro'),saiu=false;
-  function sai(){if(saiu)return;saiu=true;intro.classList.add('sai');setTimeout(function(){intro.remove();pgs[0].classList.add('in')},reduz?350:850)}
-  $('pular').addEventListener('click',sai);
-  setTimeout(sai,reduz?900:3400);
+  var intro=$('intro'),svg=$('inSvg'),zoom=$('zoom'),saiu=false;
+  function layout(){
+    var W=innerWidth,H=innerHeight,k=Math.min(W*.5,H*.4)/100,cx=W/2,cy=H*.42,tx=cx-50*k,ty=cy-50*k;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    [].forEach.call(svg.querySelectorAll('.place'),function(g){g.setAttribute('transform','translate('+tx+' '+ty+') scale('+k+')')});
+    zoom.style.transformOrigin=(tx+62*k)+'px '+(ty+64*k)+'px';
+    var gl=$('glow');gl.setAttribute('cx',cx);gl.setAttribute('cy',cy);gl.setAttribute('r',Math.max(W,H)*.7);
+  }
+  layout();
+  function sai(rapido){
+    if(saiu)return;saiu=true;pgs[0].classList.add('in');
+    intro.classList.add('fim');setTimeout(function(){intro.remove()},rapido?550:520);
+  }
+  $('pular').addEventListener('click',function(){sai(true)});
+  setTimeout(function(){sai(false)},reduz?900:5500);
 })();
 </script>
 </body>
