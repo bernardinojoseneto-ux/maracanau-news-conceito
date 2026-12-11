@@ -96,11 +96,15 @@ button{border:0;background:none;cursor:pointer}
 .np-foto:hover .ph{transform:scale(1.05)}
 .np-foto em{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:700 11px var(--texto);font-style:normal;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
 @media(min-width:900px){
-  .np{grid-template-columns:1fr 1fr;gap:70px}
+  .np{grid-template-columns:1fr 1fr;gap:70px;align-items:stretch}
+  .np-txt{align-content:space-between;justify-items:start}
+  .np-txt .np-n{align-self:start}
   .np.alt .np-foto{order:-1}
-  .np-foto .ph{aspect-ratio:1/1;max-height:66svh;width:100%}
-  .np-txt h2{font-size:clamp(38px,4vw,62px)}
-  .np-n{font-size:clamp(140px,16vw,240px)}
+  .np-foto{align-self:stretch;display:flex;width:100%;min-height:0}
+  .np-foto .ph-w{display:flex;flex:1;min-height:0}
+  .np-foto .ph{aspect-ratio:auto;flex:1;width:100%;height:auto;min-height:340px}
+  .np-txt h2{font-size:clamp(30px,min(3.6vw,5.6svh),58px)}
+  .np-n{font-size:clamp(100px,min(14vw,24svh),220px)}
 }
 
 /* anúncio em página */
@@ -152,6 +156,11 @@ button{border:0;background:none;cursor:pointer}
 .sum b{font:400 28px/1 var(--display);color:var(--red)}
 .sum span{font:700 clamp(16px,2.2vw,22px)/1.25 var(--texto)}
 .sum i{font-style:normal;font:700 11px var(--texto);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.sf{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sf button{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;font:700 12px var(--texto);letter-spacing:.06em;text-transform:uppercase}
+.sf button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sum-mais{margin-top:16px}
+.sum li[hidden]{display:none}
 .sum button:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--red)}
 .tit{font:400 clamp(44px,11vw,96px)/.95 var(--display);text-transform:uppercase}
 .tit span{color:var(--red)}
@@ -234,9 +243,9 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 
 /* abertura: atravessar o logo */
 .intro{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .5s;background:radial-gradient(circle at var(--gx,50%) var(--gy,42%),#2a0c0c 0%,#0d0707 38%,#060607 80%)}
-.intro.fim{opacity:0;pointer-events:none}
+.intro.fim{opacity:0;pointer-events:none;transition:opacity .7s ease}
 .in-svg{position:absolute;inset:0;width:100%;height:100%}
-.zoom{animation:mergulha 1.85s 3.5s cubic-bezier(.85,0,.95,.35) both}
+.zoom{}
 .cara{animation:apagaC .35s 3s ease both}
 .solido{opacity:0;animation:acende .35s 3s ease both}
 .pa{animation:daEsq .9s .4s cubic-bezier(.2,1,.3,1) both}
@@ -245,7 +254,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .ex{animation:ext .8s 1.25s cubic-bezier(.2,.8,.2,1) both}
 .hat{animation:chapeu .7s 1.7s cubic-bezier(.3,1.6,.5,1) both}
 .varre{transform:translateX(-40px) skewX(-20deg);animation:varre .8s 2.05s ease-in-out both}
-.in-txt{position:absolute;left:0;right:0;bottom:max(9%,70px);text-align:center;display:grid;gap:10px;justify-items:center;color:#f3efe4;animation:apagaH .35s 3s ease both}
+.in-txt{position:absolute;left:0;right:0;bottom:max(9%,70px);text-align:center;display:grid;gap:10px;justify-items:center;color:#f3efe4;}
 .in-nome{font:400 clamp(40px,9vw,84px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;padding:.12em .1em 0}
 .in-nome span{display:inline-block;transform:translateY(120%);animation:sobeT .7s 2.2s cubic-bezier(.2,.9,.2,1) both}
 .in-nome span+span{color:var(--coral);animation-delay:2.32s}
@@ -433,7 +442,8 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
       h+='<section class="pg ad-pg"><div class="wrap"><div class="np'+(k%2?'':' alt')+'"><div class="np-txt"><span class="np-n rv">Publicidade</span><h2 class="rv" style="--d:.1s">'+esc(x.o)+'</h2><p class="preco rv" style="--d:.2s"><small>'+esc(x.pre)+'</small>'+esc(x.p)+'</p><p class="np-m rv" style="--d:.3s">'+esc(x.n)+' · '+esc(x.l)+'</p><a class="btn paper rv" style="--d:.4s" href="https://www.instagram.com/maracanau.news/" target="_blank" rel="noopener">Ver oferta <span aria-hidden="true">→</span></a></div><div class="np-foto"><span class="ph-w reveal-foto">'+ph(x.i)+'</span><em>Publicidade</em></div></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
     }
   });
-  h+='<section class="pg" id="sumario"><div class="wrap"><h2 class="tit rv">Todas as <span>matérias</span></h2><ol class="sum">'+D.map(function(d,i){return '<li class="rv" style="--d:'+(0.05*i)+'s"><button type="button" data-hist="'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(d.t)+'</span><i>'+N[d.c]+'</i></button></li>'}).join('')+'</ol></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
+  var cats=[];D.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c)});
+  h+='<section class="pg" id="sumario"><div class="wrap"><h2 class="tit rv">Todas as <span>matérias</span></h2><div class="sf rv" id="sf" role="group" aria-label="Filtrar por editoria"><button type="button" data-f="" aria-pressed="true">Todas</button>'+cats.map(function(c){return '<button type="button" data-f="'+c+'" aria-pressed="false">'+N[c]+'</button>'}).join('')+'</div><ol class="sum" id="sumL">'+D.map(function(d,i){return '<li class="rv" data-c="'+d.c+'" style="--d:'+(0.04*Math.min(i,6))+'s"><button type="button" data-hist="'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(d.t)+'</span><i>'+N[d.c]+'</i></button></li>'}).join('')+'</ol><button type="button" class="btn line sum-mais" id="sumM"></button></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="enquete"><div class="wrap"><div class="bloc"><p class="qn rv">Enquete do dia</p><h2 class="qq rv" style="--d:.1s">Qual deve ser a prioridade da cidade em 2027?</h2><div class="op-v rv" style="--d:.2s" id="enq"></div><p class="exemplo rv" style="--d:.3s">Votos iniciais de exemplo. O resultado fica só neste navegador.</p></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="quiz"><div class="wrap"><div class="bloc" id="qz-b"><div id="qz"></div><p class="exemplo">Perguntas de exemplo. Confirmar os dados antes de publicar.</p></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="termo"><div class="wrap"><h2 class="tit rv">Termômetro <span>da cidade</span></h2><p class="sub rv" style="--d:.1s">Um toque em cada pergunta e você vê o que Maracanaú está sentindo hoje.</p><div class="termo rv" style="--d:.2s" id="termo-g"></div><p class="exemplo rv" style="--d:.3s" style="margin-top:14px">Votos iniciais de exemplo. O resultado fica só neste navegador.</p></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
@@ -522,6 +532,23 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   }
   $('qz').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;var q=Q[qi],r=+b.dataset.r;if(r===q.a)pts++;[].forEach.call($('qz').querySelectorAll('button[data-r]'),function(x,i){x.disabled=true;if(i===q.a)x.classList.add('ok');else if(i===r)x.classList.add('no')});setTimeout(function(){qi++;quiz()},reduz?900:1100)});quiz();
 
+  /* sumário: filtro + ver mais */
+  (function(){
+    var f='',all=false,L=$('sumL'),M=$('sumM'),LIM=5;
+    function ap(){
+      var n=0,tot=0;
+      [].forEach.call(L.children,function(li){
+        var ok=!f||li.dataset.c===f;if(ok)tot++;
+        var mostra=ok&&(all||n<LIM);if(mostra)n++;
+        li.hidden=!mostra;
+      });
+      M.hidden=tot<=LIM;M.textContent=all?'Ver menos':'Ver todas ('+tot+')';
+    }
+    $('sf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.f;all=false;[].forEach.call($('sf').children,function(x){x.setAttribute('aria-pressed',x===b)});ap()});
+    M.addEventListener('click',function(){all=!all;ap()});
+    ap();
+  })();
+
   /* termômetro */
   var TQ=[{q:'Como está o trânsito agora?',o:['Tranquilo','Pesado','Parado'],b:[40,70,30]},{q:'E o calor, como está?',o:['Dá pra aguentar','Muito quente','Derretendo'],b:[30,60,90]},{q:'Como está o ânimo da cidade?',o:['Bem','Mais ou menos','Cansado'],b:[55,40,25]}];
   function termo(){
@@ -591,10 +618,10 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   layout();
   function sai(rapido){
     if(saiu)return;saiu=true;pgs[0].classList.add('in');
-    intro.classList.add('fim');setTimeout(function(){intro.remove()},rapido?550:520);
+    intro.classList.add('fim');setTimeout(function(){intro.remove()},rapido?550:760);
   }
   $('pular').addEventListener('click',function(){sai(true)});
-  setTimeout(function(){sai(false)},reduz?900:5200);
+  setTimeout(function(){sai(false)},reduz?900:4300);
 })();
 </script>
 </body>
