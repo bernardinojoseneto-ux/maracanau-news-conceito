@@ -112,6 +112,38 @@ button{border:0;background:none;cursor:pointer}
 .ad-pg .preco small{font:600 16px var(--texto);display:block;letter-spacing:.04em}
 .ad-pg .np-m{color:#fff;opacity:.85}
 
+/* reações */
+.rx{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.rx button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px var(--texto);transition:transform .15s,background .15s}
+.rx button:hover{transform:translateY(-2px)}
+.rx button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.rx b{font-weight:700;font-variant-numeric:tabular-nums}
+.rx .em{font-size:19px;line-height:1}
+.rx .pop .em{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.rx .sobe-e{position:absolute;pointer-events:none;font-size:26px;animation:subir .9s ease-out forwards;z-index:5}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.9) rotate(-10deg)}100%{transform:scale(1)}}
+@keyframes subir{from{transform:translateY(0) scale(.8);opacity:1}to{transform:translateY(-70px) scale(1.5);opacity:0}}
+.ad-pg .rx button{border-color:#fff;background:transparent;color:#fff}
+.ad-pg .rx button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+/* termômetro */
+.termo{display:grid;gap:18px;margin-top:26px}
+@media(min-width:900px){.termo{grid-template-columns:repeat(3,1fr);gap:24px}}
+.term{border:3px solid var(--ink);background:#fff;padding:20px;display:grid;gap:14px;box-shadow:6px 6px 0 var(--ink);align-content:start}
+.term h3{font:800 clamp(18px,2.4vw,22px)/1.2 var(--texto)}
+.term .op-v button{min-height:56px;font-size:16px;box-shadow:4px 4px 0 var(--ink)}
+
+/* vire manchete */
+.vire-g{display:grid;gap:28px}
+@media(min-width:900px){.vire-g{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.vire-f{display:grid;gap:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font:700 13px var(--texto)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.vire-p{display:grid;justify-items:center}
+#vc{width:100%;max-width:400px;height:auto;aspect-ratio:4/5;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#222}
+.campo input[type=file]{padding:10px;min-height:54px}
+.vire-b{display:flex;gap:10px;flex-wrap:wrap}
 /* sumário */
 .sum{display:grid;gap:0;margin-top:26px;list-style:none}
 .sum li{border-top:2px solid var(--ink)}
@@ -320,6 +352,8 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   <a href="#sumario">Todas as matérias <span>›</span></a>
   <a href="#enquete">Enquete do dia <span>›</span></a>
   <a href="#quiz">Quiz da cidade <span>›</span></a>
+  <a href="#termo">Termômetro da cidade <span>›</span></a>
+  <a href="#vire">Vire manchete <span>›</span></a>
   <a href="#pauta">Mande sua notícia <span>›</span></a>
   <a href="#anuncie">Anuncie <span>›</span></a>
 </div></dialog>
@@ -333,6 +367,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
       <p class="m-meta">Maracanaú · Ceará · por Maracanaú News</p>
       <div class="m-linhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="exemplo">Prévia do layout de matéria. O texto completo, as fotos extras e o vídeo entram aqui.</p>
+      <div class="rx" id="m-rx"></div>
       <div class="m-acoes"><button type="button" class="btn red" id="m-comp">Compartilhar no WhatsApp</button><button type="button" class="btn line" data-fechar>Voltar</button></div>
       <h3 class="m-mais">Leia também</h3>
       <ul class="m-lista" id="m-lista"></ul>
@@ -365,6 +400,25 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   var hoje=new Date(),dataL=hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   dataL=dataL.charAt(0).toUpperCase()+dataL.slice(1);$('i-data').textContent=dataL;$('cab-d').textContent=dataL;
 
+  /* reações */
+  var RX=[['🔥','Quente'],['👏','Aplaudo'],['😮','Uau'],['😢','Triste']];
+  function rxSel(i){var v=ls('mn-rx'+i);return(v===null||v==='')?-1:+v}
+  function rxInner(i){
+    var sel=rxSel(i);
+    return RX.map(function(r,k){var n=[38+i*3,22+i*2,14+i,6+(i%4)][k]+(sel===k?1:0);return '<button type="button" data-k="'+k+'" aria-pressed="'+(sel===k)+'" aria-label="'+r[1]+'"><span class="em">'+r[0]+'</span><b>'+n+'</b></button>'}).join('');
+  }
+  function react(btn){
+    var w=btn.closest('.rx'),i=+w.dataset.i,k=+btn.dataset.k,novo=rxSel(i)===k?-1:k;
+    ls('mn-rx'+i,novo<0?'':String(k));
+    document.querySelectorAll('.rx[data-i="'+i+'"]').forEach(function(x){x.innerHTML=rxInner(i)});
+    if(novo>=0){
+      document.querySelectorAll('.rx[data-i="'+i+'"]').forEach(function(x){
+        var b=x.children[k];b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},600);
+        if(!reduz){var f=document.createElement('span');f.className='sobe-e';f.textContent=RX[k][0];f.style.left=(b.offsetLeft+b.offsetWidth/2-10)+'px';f.style.top=(b.offsetTop-8)+'px';x.appendChild(f);setTimeout(function(){f.remove()},950)}
+      });
+    }
+  }
+
   /* páginas */
   var NEWS=[2,3,4,6,7],h='',ordem=[];
   h+='<section class="pg capa" id="capa"><div class="wrap capa-g"><div class="mast rv"><p class="data">'+esc(dataL)+'</p><h1 class="mast-t">Maracanaú<span>News</span></h1><p class="tag">Tudo de Maracanaú e regiões. Não somos página policial.</p><button type="button" class="folhear" data-next><i>↓</i> Folhear a edição</button></div>'+
@@ -372,7 +426,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   var a=0;
   NEWS.forEach(function(i,k){
     var d=D[i],n=String(k+1).padStart(2,'0'),id=k===0?' id="p-noticias"':'';
-    h+='<section class="pg"'+id+'><div class="wrap"><div class="np'+(k%2?' alt':'')+'"><div class="np-txt"><span class="np-n rv">'+n+'</span><span class="pilula rv" style="--d:.1s">'+N[d.c]+'</span><h2 class="rv" style="--d:.2s">'+esc(d.t)+'</h2><p class="np-m rv" style="--d:.3s">Maracanaú · Ceará</p><button type="button" class="btn dark rv" style="--d:.4s" data-hist="'+i+'">Ler matéria <span aria-hidden="true">→</span></button></div>'+
+    h+='<section class="pg"'+id+'><div class="wrap"><div class="np'+(k%2?' alt':'')+'"><div class="np-txt"><span class="np-n rv">'+n+'</span><span class="pilula rv" style="--d:.1s">'+N[d.c]+'</span><h2 class="rv" style="--d:.2s">'+esc(d.t)+'</h2><p class="np-m rv" style="--d:.3s">Maracanaú · Ceará</p><button type="button" class="btn dark rv" style="--d:.4s" data-hist="'+i+'">Ler matéria <span aria-hidden="true">→</span></button><div class="rx rv" style="--d:.5s" data-i="'+i+'">'+rxInner(i)+'</div></div>'+
       '<button type="button" class="np-foto" data-hist="'+i+'" aria-label="Ler: '+esc(d.t)+'"><span class="ph-w reveal-foto">'+ph(i)+'</span></button></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
     if(k===1||k===3){
       var x=ADS[a++];
@@ -382,6 +436,10 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   h+='<section class="pg" id="sumario"><div class="wrap"><h2 class="tit rv">Todas as <span>matérias</span></h2><ol class="sum">'+D.map(function(d,i){return '<li class="rv" style="--d:'+(0.05*i)+'s"><button type="button" data-hist="'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(d.t)+'</span><i>'+N[d.c]+'</i></button></li>'}).join('')+'</ol></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="enquete"><div class="wrap"><div class="bloc"><p class="qn rv">Enquete do dia</p><h2 class="qq rv" style="--d:.1s">Qual deve ser a prioridade da cidade em 2027?</h2><div class="op-v rv" style="--d:.2s" id="enq"></div><p class="exemplo rv" style="--d:.3s">Votos iniciais de exemplo. O resultado fica só neste navegador.</p></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="quiz"><div class="wrap"><div class="bloc" id="qz-b"><div id="qz"></div><p class="exemplo">Perguntas de exemplo. Confirmar os dados antes de publicar.</p></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
+  h+='<section class="pg" id="termo"><div class="wrap"><h2 class="tit rv">Termômetro <span>da cidade</span></h2><p class="sub rv" style="--d:.1s">Um toque em cada pergunta e você vê o que Maracanaú está sentindo hoje.</p><div class="termo rv" style="--d:.2s" id="termo-g"></div><p class="exemplo rv" style="--d:.3s" style="margin-top:14px">Votos iniciais de exemplo. O resultado fica só neste navegador.</p></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
+  h+='<section class="pg" id="vire"><div class="wrap vire-g"><div class="vire-f"><h2 class="tit rv">Vire <span>manchete</span></h2><p class="sub rv" style="--d:.1s">Escreva a sua frase, escolha a editoria e baixe o card no estilo do Maracanaú News. É brincadeira: o card não é uma notícia.</p>'+
+    '<form id="vire-form" class="form-g rv" style="--d:.2s" novalidate><div class="campo"><label for="v-t">Sua manchete</label><input id="v-t" maxlength="90" placeholder="Ex.: Pastel do meu bairro é eleito o melhor da cidade"></div><div class="campo"><label for="v-b">Seu bairro</label><input id="v-b" maxlength="24" placeholder="Ex.: Pajuçara"></div><div class="campo"><label>Editoria</label><div class="chips" id="v-c" role="group" aria-label="Editoria"></div></div><div class="campo"><label for="v-f">Foto de fundo (opcional)</label><input id="v-f" type="file" accept="image/*"></div><div class="vire-b"><button type="button" class="btn red" id="v-baixa">Baixar imagem</button><button type="button" class="btn line" id="v-comp">Compartilhar</button></div></form></div>'+
+    '<div class="vire-p rv" style="--d:.25s"><canvas id="vc" width="1080" height="1350" role="img" aria-label="Prévia do seu card"></canvas></div></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg" id="pauta"><div class="wrap pauta-g"><div><h2 class="tit rv">Mande sua <span>notícia</span></h2><p class="sub rv" style="--d:.1s">Viu algo no bairro? Conte aqui. A mensagem abre no WhatsApp, e você anexa foto e vídeo por lá.</p></div>'+
     '<form class="form-g rv" style="--d:.2s" id="pauta-f" novalidate><div class="campo"><label for="p-n">Seu nome (opcional)</label><input id="p-n" autocomplete="name"></div><div class="campo"><label for="p-b">Bairro</label><input id="p-b" required></div><div class="campo"><label for="p-m">O que está acontecendo?</label><textarea id="p-m" required></textarea></div><div class="hp" aria-hidden="true"><label>Não preencher<input id="p-h" tabindex="-1" autocomplete="off"></label></div><p id="p-e" role="alert" style="color:var(--red);font-weight:700;min-height:22px"></p><button type="submit" class="btn red" style="justify-self:start">Enviar pelo WhatsApp</button></form></div><button type="button" class="prox" data-next aria-label="Próxima página">↓</button></section>';
   h+='<section class="pg an-pg" id="anuncie"><div class="wrap"><h2 class="tit rv">Monte o seu <span>anúncio</span></h2><p class="sub rv" style="--d:.1s">Sua oferta para 173 mil pessoas de Maracanaú e região, no Instagram e aqui no site.</p><div class="nums rv" style="--d:.15s"><div><b>173 mil</b><span>seguidores</span></div><div><b>5.710</b><span>posts</span></div><div><b>100%</b><span>Maracanaú</span></div></div>'+
@@ -418,6 +476,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 
   /* navegação */
   document.body.addEventListener('click',function(e){
+    var rb=e.target.closest('.rx button');if(rb){react(rb);return}
     var nx=e.target.closest('[data-next]');
     if(nx){var p=nx.closest('.pg'),i=pgs.indexOf(p);if(pgs[i+1])pgs[i+1].scrollIntoView({behavior:reduz?'auto':'smooth'});return}
     var f=e.target.closest('[data-fechar]');if(f){f.closest('dialog').close();return}
@@ -440,6 +499,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     var f=$('m-foto');f.className='m-foto'+(IM[i]?' im'+i:'');f.style.setProperty('--g',G[d.c]);
     $('m-c').textContent=N[d.c];$('m-t').textContent=d.t;
     $('m-lista').innerHTML=D.map(function(x,k){return {x:x,k:k}}).filter(function(o){return o.k!==i&&o.x.c!=='oportunidade'}).slice(0,3).map(function(o){return '<li><button type="button" data-hist="'+o.k+'"><small>'+N[o.x.c]+'</small>'+esc(o.x.t)+'</button></li>'}).join('');
+    var mr=$('m-rx');mr.dataset.i=i;mr.innerHTML=rxInner(i);
     if(!dMat.open)dMat.showModal();
     dMat.scrollTop=0;
   }
@@ -461,6 +521,53 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     var q=Q[qi];el.innerHTML='<p class="qn">Quiz da cidade · '+(qi+1)+' de '+Q.length+'</p><h2 class="qq" style="margin:10px 0 18px">'+esc(q.q)+'</h2><div class="op-v">'+q.o.map(function(o,i){return '<button type="button" data-r="'+i+'"><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
   }
   $('qz').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;var q=Q[qi],r=+b.dataset.r;if(r===q.a)pts++;[].forEach.call($('qz').querySelectorAll('button[data-r]'),function(x,i){x.disabled=true;if(i===q.a)x.classList.add('ok');else if(i===r)x.classList.add('no')});setTimeout(function(){qi++;quiz()},reduz?900:1100)});quiz();
+
+  /* termômetro */
+  var TQ=[{q:'Como está o trânsito agora?',o:['Tranquilo','Pesado','Parado'],b:[40,70,30]},{q:'E o calor, como está?',o:['Dá pra aguentar','Muito quente','Derretendo'],b:[30,60,90]},{q:'Como está o ânimo da cidade?',o:['Bem','Mais ou menos','Cansado'],b:[55,40,25]}];
+  function termo(){
+    $('termo-g').innerHTML=TQ.map(function(t,qi){
+      var v=ls('mn-t'+qi),tem=v!==null&&v!=='',tot=t.b.reduce(function(a,b){return a+b},0)+(tem?1:0);
+      return '<div class="term"><h3>'+esc(t.q)+'</h3><div class="op-v">'+t.o.map(function(o,i){var n=t.b[i]+(tem&&+v===i?1:0),p=Math.round(n/tot*100);return '<button type="button" data-q="'+qi+'" data-o="'+i+'"'+(tem?' disabled':'')+'><i class="barra" style="width:'+(tem?p:0)+'%"></i><span>'+esc(o)+'</span>'+(tem?'<span>'+p+'%</span>':'')+'</button>'}).join('')+'</div></div>';
+    }).join('');
+  }
+  $('termo-g').addEventListener('click',function(e){var b=e.target.closest('button[data-q]');if(!b||b.disabled)return;ls('mn-t'+b.dataset.q,b.dataset.o);termo()});
+  termo();
+
+  /* vire manchete */
+  var cv=$('vc'),cx=cv.getContext('2d'),vimg=null,vcat='cidade';
+  var GP={oportunidade:['#b3201a','#3a0d0b'],lazer:['#1f78c8','#0b2f55'],milagre:['#5b6b7d','#1a232d'],politica:['#6a4fa8','#241a42'],cidade:['#c9892a','#3d2608']};
+  var VC=['cidade','lazer','milagre','oportunidade','politica'];
+  $('v-c').innerHTML=VC.map(function(c){return '<button type="button" data-c="'+c+'" aria-pressed="'+(c===vcat)+'">'+N[c]+'</button>'}).join('');
+  var LP=[new Path2D('M0 38C0 16 8 8 19 6V90L0 79Z'),new Path2D('M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z'),new Path2D('M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z')];
+  function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+  function linhas(txt,fs,maxW){
+    cx.font='700 '+fs+'px Poppins, sans-serif';var ws=txt.split(/\s+/),ls2=[],l='';
+    ws.forEach(function(w){var t=l?l+' '+w:w;if(cx.measureText(t).width>maxW&&l){ls2.push(l);l=w}else l=t});
+    if(l)ls2.push(l);return ls2;
+  }
+  function vdraw(){
+    var W=1080,H=1350,g=GP[vcat],txt=$('v-t').value.trim()||'Sua manchete aparece aqui',bairro=$('v-b').value.trim()||'Maracanaú';
+    var gr=cx.createLinearGradient(0,0,W*.5,H);gr.addColorStop(0,g[0]);gr.addColorStop(1,g[1]);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+    if(vimg){var r=Math.max(W/vimg.width,H/vimg.height),w=vimg.width*r,h=vimg.height*r;cx.drawImage(vimg,(W-w)/2,(H-h)/2,w,h)}
+    var ov=cx.createLinearGradient(0,0,0,H);ov.addColorStop(0,'rgba(0,0,0,.35)');ov.addColorStop(.28,'rgba(0,0,0,0)');ov.addColorStop(.58,'rgba(0,0,0,.55)');ov.addColorStop(1,'rgba(0,0,0,.93)');cx.fillStyle=ov;cx.fillRect(0,0,W,H);
+    cx.save();cx.translate(56,56);cx.scale(1.5,1.5);cx.fillStyle='#fff';cx.fill(LP[0]);cx.fill(LP[1],'evenodd');cx.fill(LP[2]);cx.restore();
+    var fs=88,ln;do{ln=linhas(txt,fs,940);fs-=4}while((ln.length>5||fs>=48&&ln.length>4&&fs>72)&&fs>44);fs+=4;ln=linhas(txt,fs,940);
+    var lh=fs*1.14,chipsY=1250,hb=chipsY-56,ht=hb-ln.length*lh;
+    cx.fillStyle='#fff';cx.textBaseline='top';cx.font='700 '+fs+'px Poppins, sans-serif';ln.forEach(function(l,i){cx.fillText(l,70,ht+i*lh)});
+    var py=ht-96;cx.fillStyle='#ef4a38';rr(70,py,340,64,32);cx.fill();cx.fillStyle='#fff';cx.font='700 30px Poppins, sans-serif';cx.textAlign='center';cx.fillText(N[vcat].toUpperCase(),240,py+15);cx.textAlign='left';
+    cx.font='700 24px Poppins, sans-serif';var w1=cx.measureText('Ceará').width+56,w2=cx.measureText(bairro).width+56;
+    cx.fillStyle='#1f4fb5';rr(70,chipsY,w1,48,24);cx.fill();cx.fillStyle='#2c7a4f';rr(70+w1+14,chipsY,w2,48,24);cx.fill();
+    cx.fillStyle='#fff';cx.fillText('Ceará',98,chipsY+10);cx.fillText(bairro,70+w1+14+28,chipsY+10);
+    cx.font='700 32px Poppins, sans-serif';cx.textAlign='right';cx.fillText('@maracanau.news',W-70,chipsY+6);cx.textAlign='left';
+    cx.font='600 22px Poppins, sans-serif';cx.fillStyle='rgba(255,255,255,.65)';cx.fillText('#VireManchete · brincadeira, não é notícia',70,1316);
+  }
+  function vpronto(){if(document.fonts&&document.fonts.load){document.fonts.load('700 48px Poppins').then(vdraw,vdraw)}else vdraw()}
+  vpronto();
+  ['v-t','v-b'].forEach(function(id){$(id).addEventListener('input',vdraw)});
+  $('v-c').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;vcat=b.dataset.c;[].forEach.call($('v-c').children,function(x){x.setAttribute('aria-pressed',x===b)});vdraw()});
+  $('v-f').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var im=new Image();im.onload=function(){vimg=im;vdraw()};im.src=URL.createObjectURL(f)});
+  $('v-baixa').addEventListener('click',function(){cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vire-manchete.png';document.body.appendChild(a);a.click();a.remove()},'image/png')});
+  $('v-comp').addEventListener('click',function(){cv.toBlob(function(b){var f=new File([b],'vire-manchete.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Vire manchete'}).catch(function(){});else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vire-manchete.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')});
 
   /* pauta */
   $('pauta-f').addEventListener('submit',function(e){e.preventDefault();if($('p-h').value)return;var b=$('p-b').value.trim(),m=$('p-m').value.trim(),n=$('p-n').value.trim();if(!b||!m){$('p-e').textContent='Preencha o bairro e o que está acontecendo.';return}$('p-e').textContent='';window.open('https://wa.me/?text='+encodeURIComponent('Pauta para o Maracanaú News\nBairro: '+b+'\n'+m+(n?'\nEnviado por: '+n:'')),'_blank','noopener')});
