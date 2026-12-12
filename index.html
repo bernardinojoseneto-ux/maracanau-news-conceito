@@ -267,6 +267,30 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 @keyframes entra{from{opacity:0;transform:translateX(40px) scale(.85)}to{opacity:1;transform:none}}
 @keyframes sobeT{to{transform:none}}
 @keyframes fade{to{opacity:1}}
+
+/* 3D firme (mesma pegada da abertura) */
+.np-n{color:#fffdf6;-webkit-text-stroke:2px var(--ink);text-shadow:1.0px 1.0px 0 #e0201b,2.0px 2.0px 0 #e0201b,3.0px 3.0px 0 #e0201b,4.0px 4.0px 0 #e0201b,5.0px 5.0px 0 #e0201b,6.0px 6.0px 0 #e0201b,7.0px 7.0px 0 #e0201b,8.0px 8.0px 0 #e0201b,9px 9px 0 #5a0a08;padding-right:12px;padding-bottom:12px}
+.tit{text-shadow:1.0px 1.0px 0 #e0201b,2.0px 2.0px 0 #e0201b,3.0px 3.0px 0 #e0201b,4.0px 4.0px 0 #e0201b,5.0px 5.0px 0 #e0201b,6px 6px 0 #5a0a08}
+.tit span{text-shadow:1.0px 1.0px 0 #7a100c,2.0px 2.0px 0 #7a100c,3.0px 3.0px 0 #7a100c,4.0px 4.0px 0 #7a100c,5.0px 5.0px 0 #7a100c,6px 6px 0 #3a0706}
+.mast-t{text-shadow:1.0px 1.0px 0 #e0201b,2.0px 2.0px 0 #e0201b,3.0px 3.0px 0 #e0201b,4.0px 4.0px 0 #e0201b,5.0px 5.0px 0 #e0201b,6.0px 6.0px 0 #e0201b,7.0px 7.0px 0 #e0201b,8.0px 8.0px 0 #e0201b,9px 9px 0 #5a0a08}
+.mast-t span{text-shadow:1.0px 1.0px 0 #7a100c,2.0px 2.0px 0 #7a100c,3.0px 3.0px 0 #7a100c,4.0px 4.0px 0 #7a100c,5.0px 5.0px 0 #7a100c,6.0px 6.0px 0 #7a100c,7.0px 7.0px 0 #7a100c,8.0px 8.0px 0 #7a100c,9px 9px 0 #3a0706}
+.np-txt h2,.cap h2{text-shadow:2px 2px 0 rgba(224,32,27,.85),3px 3px 0 rgba(90,10,8,.55)}
+.sum b{text-shadow:1.0px 1.0px 0 #7a100c,2.0px 2.0px 0 #7a100c,3.0px 3.0px 0 #7a100c}
+.ad-pg .np-n,.ad-pg .preco{text-shadow:1.0px 1.0px 0 #7a1410,2.0px 2.0px 0 #7a1410,3.0px 3.0px 0 #7a1410,4.0px 4.0px 0 #7a1410,5.0px 5.0px 0 #7a1410,6.0px 6.0px 0 #7a1410,7.0px 7.0px 0 #7a1410,8.0px 8.0px 0 #7a1410,9px 9px 0 #2a0504}
+.ad-pg .np-n{-webkit-text-stroke:0}
+.ad-pg .np-txt h2{text-shadow:2px 2px 0 rgba(58,7,6,.8),3px 3px 0 rgba(58,7,6,.5)}
+.an-pg .tit{text-shadow:1.0px 1.0px 0 #7a1410,2.0px 2.0px 0 #7a1410,3.0px 3.0px 0 #7a1410,4.0px 4.0px 0 #7a1410,5.0px 5.0px 0 #7a1410,6px 6px 0 #2a0504}
+.an-pg .tit span{text-shadow:1.0px 1.0px 0 #9a1510,2.0px 2.0px 0 #9a1510,3.0px 3.0px 0 #9a1510,4.0px 4.0px 0 #9a1510,5.0px 5.0px 0 #9a1510,6px 6px 0 #2a0504}
+.term h3,.ind-in h2{text-shadow:none}
+@media(min-width:900px){.np-n{text-shadow:1.0px 1.0px 0 #e0201b,2.0px 2.0px 0 #e0201b,3.0px 3.0px 0 #e0201b,4.0px 4.0px 0 #e0201b,5.0px 5.0px 0 #e0201b,6.0px 6.0px 0 #e0201b,7.0px 7.0px 0 #e0201b,8.0px 8.0px 0 #e0201b,9.0px 9.0px 0 #e0201b,10.0px 10.0px 0 #e0201b,11.0px 11.0px 0 #e0201b,12.0px 12.0px 0 #e0201b,13px 13px 0 #5a0a08;padding-right:20px;padding-bottom:20px}}
+
+/* inclinação 3D das fotos */
+.np-foto,.moldura{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.np-foto.mexe,.moldura.mexe{transition:transform .08s linear}
+.np-foto::after,.moldura::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%)}
+.np-foto.mexe::after,.moldura.mexe::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.np-foto,.moldura{transform:none!important}.np-foto::after,.moldura::after{display:none}}
+@media(prefers-reduced-motion:reduce){.np-n{text-shadow:1.0px 1.0px 0 #e0201b,2.0px 2.0px 0 #e0201b,3.0px 3.0px 0 #e0201b,4.0px 4.0px 0 #e0201b,5.0px 5.0px 0 #e0201b,6.0px 6.0px 0 #e0201b,7.0px 7.0px 0 #e0201b,8.0px 8.0px 0 #e0201b,9px 9px 0 #5a0a08}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;scroll-snap-type:none}
   .js .rv,.js .reveal-foto{opacity:1;transform:none;clip-path:none;transition:none}
@@ -519,6 +543,17 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     M.addEventListener('click',function(){all=!all;ap()});
     ap();
   })();
+
+  /* inclinação 3D das fotos */
+  if(!reduz){
+    [].forEach.call(document.querySelectorAll('.np-foto,.moldura'),function(el){
+      var raf=0,px=0,py=0;
+      function ap(){raf=0;el.style.setProperty('--ry',((px-.5)*16).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*12).toFixed(2)+'deg');el.style.setProperty('--lx',(px*100)+'%');el.style.setProperty('--ly',(py*100)+'%')}
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));el.classList.add('mexe');if(!raf)raf=requestAnimationFrame(ap)});
+      function fim(){el.classList.remove('mexe');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')}
+      el.addEventListener('pointerleave',fim);el.addEventListener('pointercancel',fim);
+    });
+  }
 
   /* termômetro */
   var TQ=[{q:'Como está o trânsito agora?',o:['Tranquilo','Pesado','Parado'],b:[40,70,30]},{q:'E o calor, como está?',o:['Dá pra aguentar','Muito quente','Derretendo'],b:[30,60,90]},{q:'Como está o ânimo da cidade?',o:['Bem','Mais ou menos','Cansado'],b:[55,40,25]}];
