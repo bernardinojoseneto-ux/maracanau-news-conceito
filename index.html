@@ -246,28 +246,32 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 .intro.fim{opacity:0;pointer-events:none;transition:opacity .7s ease}
 .in-svg{position:absolute;inset:0;width:100%;height:100%}
 .ecg{fill:none;stroke:#ef4a38;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(239,74,56,.9));animation:traca 1.5s .15s cubic-bezier(.4,.1,.5,1) forwards,apaga .4s 1.75s ease forwards}
-.mapa-g{transform-box:fill-box;transform-origin:center;animation:bate .5s 3.05s ease-in-out 2}
+.mapa-g{transform-box:fill-box;transform-origin:center;animation:bate .5s 3s ease-in-out}
+#mapG{animation:desliza .8s 3.5s cubic-bezier(.6,0,.2,1) both}
+.brilho{transform:skewX(-20deg);animation:brilha .9s 4.5s ease-in-out both}
 .mapa{fill:rgba(224,32,27,0);stroke:#ef4a38;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 8px rgba(239,74,56,.8));animation:traca 1.5s 1.55s cubic-bezier(.5,0,.3,1) forwards,enche2 .8s 3s ease forwards}
-.lg-in{transform-box:fill-box;transform-origin:center;opacity:0;animation:entra .7s 3.1s cubic-bezier(.2,1.2,.3,1) forwards}
+.lg-in{transform-box:fill-box;transform-origin:center;opacity:0;animation:entra .8s 3.95s cubic-bezier(.2,1.1,.3,1) forwards}
 .in-txt{position:absolute;left:0;right:0;bottom:max(8%,64px);text-align:center;display:grid;gap:10px;justify-items:center;color:#f3efe4}
 .in-nome{font:400 clamp(40px,9vw,84px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;padding:.12em .1em 0}
-.in-nome span{display:inline-block;transform:translateY(120%);animation:sobeT .7s 3.5s cubic-bezier(.2,.9,.2,1) both}
-.in-nome span+span{color:var(--coral);animation-delay:3.62s}
-.in-dt{font:600 12px var(--texto);letter-spacing:.26em;text-transform:uppercase;color:#bdb8a8;opacity:0;animation:fade .6s 4s both}
+.in-nome span{display:inline-block;transform:translateY(120%);animation:sobeT .7s 4.4s cubic-bezier(.2,.9,.2,1) both}
+.in-nome span+span{color:var(--coral);animation-delay:4.52s}
+.in-dt{font:600 12px var(--texto);letter-spacing:.26em;text-transform:uppercase;color:#bdb8a8;opacity:0;animation:fade .6s 4.9s both}
 .pular{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 18px;border:2px solid rgba(243,239,228,.6);border-radius:999px;font:700 13px var(--texto);letter-spacing:.06em;text-transform:uppercase;color:#f3efe4}
 .pular:hover{background:#f3efe4;color:var(--ink)}
 @keyframes traca{to{stroke-dashoffset:0}}
 @keyframes apaga{to{opacity:0}}
 @keyframes enche2{to{fill:rgba(224,32,27,.2)}}
 @keyframes bate{50%{transform:scale(1.045)}}
-@keyframes entra{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes desliza{from{transform:translateX(var(--dx,0px))}to{transform:none}}
+@keyframes brilha{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(500px) skewX(-20deg)}}
+@keyframes entra{from{opacity:0;transform:translateX(40px) scale(.85)}to{opacity:1;transform:none}}
 @keyframes sobeT{to{transform:none}}
 @keyframes fade{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;scroll-snap-type:none}
   .js .rv,.js .reveal-foto{opacity:1;transform:none;clip-path:none;transition:none}
   .prox,.folhear i{animation:none}
-  .ecg,.mapa-g,.mapa,.lg-in,.in-nome span,.in-dt{animation:none!important}
+  #mapG,.brilho,.ecg,.mapa-g,.mapa,.lg-in,.in-nome span,.in-dt{animation:none!important}
   .ecg{opacity:0}.mapa{stroke-dashoffset:0;fill:rgba(224,32,27,.2)}.lg-in{opacity:1}.in-nome span{transform:none}.in-dt{opacity:1}
   .btn,.op-v button,.moldura .ph,.np-foto .ph{transition:none}
 }
@@ -276,24 +280,28 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mono" viewBox="-8 -14 116 122">
-    <path fill="#0d1117" d="M0 38C0 16 8 8 19 6V90L0 79Z"/>
-    <path fill="#0d1117" fill-rule="evenodd" d="M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z"/>
-    <path fill="#0d1117" d="M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z"/>
-    <g class="hat" transform="translate(-2,-12) scale(.92)"><path fill="#d3201a" d="M14 46C8 16 32 -4 62 3C80 7 94 20 98 33L22 54Z"/><path d="M14 52L96 31" stroke="#c9ccd3" stroke-width="18" stroke-linecap="round"/><path d="M14 52L96 31" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="12" cy="53" r="10" fill="#fff" stroke="#c9ccd3" stroke-width="2"/></g>
-  </symbol>
-  <symbol id="mono-w" viewBox="0 0 100 104">
-    <path fill="#fff" d="M0 38C0 16 8 8 19 6V90L0 79Z"/>
-    <path fill="#fff" fill-rule="evenodd" d="M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z"/>
-    <path fill="#fff" d="M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z"/>
-  </symbol>
+  <symbol id="mono" viewBox="-50 -130 440 570"><g transform="translate(-72 -52)" fill="#0d1117"><path d="M72 395V130C72 80 105 52 160 52C215 52 240 68 265 82C290 68 315 52 370 52C415 52 437 85 437 130V195L375 168V158A42.5 42.5 0 0 0 290 158V250L222 215V158A42.5 42.5 0 0 0 138 158V432Z"/><path d="M142 198L375 325V205L437 230V425L420 433L205 312V470L142 435Z"/></g><g class="hat" transform="translate(-30,-62) scale(3.5)"><path fill="#d3201a" d="M14 46C8 16 32 -4 62 3C80 7 94 20 98 33L22 54Z"/><path d="M14 52L96 31" stroke="#c9ccd3" stroke-width="18" stroke-linecap="round"/><path d="M14 52L96 31" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="12" cy="53" r="10" fill="#fff" stroke="#c9ccd3" stroke-width="2"/></g></symbol>
+  <symbol id="mono-w" viewBox="0 0 365 418"><g transform="translate(-72 -52)" fill="#fff"><path d="M72 395V130C72 80 105 52 160 52C215 52 240 68 265 82C290 68 315 52 370 52C415 52 437 85 437 130V195L375 168V158A42.5 42.5 0 0 0 290 158V250L222 215V158A42.5 42.5 0 0 0 138 158V432Z"/><path d="M142 198L375 325V205L437 230V425L420 433L205 312V470L142 435Z"/></g></symbol>
 </svg>
 
 <div class="intro" id="intro" role="dialog" aria-label="Abertura">
   <svg class="in-svg" id="inSvg" aria-hidden="true">
+    <defs>
+      <g id="lgM"><g transform="translate(-72 -52)"><path d="M72 395V130C72 80 105 52 160 52C215 52 240 68 265 82C290 68 315 52 370 52C415 52 437 85 437 130V195L375 168V158A42.5 42.5 0 0 0 290 158V250L222 215V158A42.5 42.5 0 0 0 138 158V432Z"/><path d="M142 198L375 325V205L437 230V425L420 433L205 312V470L142 435Z"/></g></g>
+      <clipPath id="lgClip"><use href="#lgM"/></clipPath>
+      <linearGradient id="lgFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3efe4"/><stop offset="1" stop-color="#cfc7b2"/></linearGradient>
+      <linearGradient id="lgShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="rfm" maskUnits="userSpaceOnUse" x="-60" y="436" width="500" height="220"><rect x="-60" y="436" width="500" height="220" fill="url(#rfg)"/></mask>
+      <g id="lg3"><use href="#lgM" fill="#3a0706" transform="translate(23.31 25.90)"/><use href="#lgM" fill="#400807" transform="translate(21.64 24.05)"/><use href="#lgM" fill="#460908" transform="translate(19.98 22.20)"/><use href="#lgM" fill="#4c0a09" transform="translate(18.32 20.35)"/><use href="#lgM" fill="#520b0a" transform="translate(16.65 18.50)"/><use href="#lgM" fill="#580d0b" transform="translate(14.99 16.65)"/><use href="#lgM" fill="#5e0e0c" transform="translate(13.32 14.80)"/><use href="#lgM" fill="#640f0d" transform="translate(11.66 12.95)"/><use href="#lgM" fill="#6a100e" transform="translate(9.99 11.10)"/><use href="#lgM" fill="#70110f" transform="translate(8.33 9.25)"/><use href="#lgM" fill="#761310" transform="translate(6.66 7.40)"/><use href="#lgM" fill="#7c1411" transform="translate(5.00 5.55)"/><use href="#lgM" fill="#821512" transform="translate(3.33 3.70)"/><use href="#lgM" fill="#881613" transform="translate(1.67 1.85)"/><use href="#lgM" fill="url(#lgFace)"/></g>
+    </defs>
     <path class="ecg" id="ecg" pathLength="1" d=""/>
-    <g class="mapa-g"><path class="mapa" id="mapa" pathLength="1" d=""/></g>
-    <g id="lgIn"><g class="lg-in"><g fill="#f3efe4"><path d="M0 38C0 16 8 8 19 6V90L0 79Z"/><path fill-rule="evenodd" d="M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z"/><path d="M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z"/></g></g></g>
+    <g id="mapG"><g class="mapa-g"><path class="mapa" id="mapa" pathLength="1" d=""/></g></g>
+    <g id="lgIn"><g class="lg-in">
+      <g mask="url(#rfm)"><g transform="translate(0 872) scale(1 -1)"><use href="#lg3"/></g></g>
+      <use href="#lg3"/>
+      <g clip-path="url(#lgClip)"><rect class="brilho" x="-80" y="-20" width="80" height="480" fill="url(#lgShine)"/></g>
+    </g></g>
   </svg>
   <div class="in-txt"><h1 class="in-nome"><span>Maracanaú</span> <span>News</span></h1><p class="in-dt" id="i-data"></p></div>
   <button type="button" class="pular" id="pular">Pular</button>
@@ -301,7 +309,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
 
 <header class="cab">
   <div class="wrap cab-in">
-    <a class="marca" href="#capa" aria-label="Maracanaú News, início"><svg viewBox="-8 -14 116 122"><use href="#mono"/></svg><b>Maracanaú <span>News</span></b></a>
+    <a class="marca" href="#capa" aria-label="Maracanaú News, início"><svg viewBox="-50 -130 440 570"><use href="#mono"/></svg><b>Maracanaú <span>News</span></b></a>
     <span class="cab-d" id="cab-d"></span>
     <span class="cont" id="cont" aria-live="polite">01 / 01</span>
     <button type="button" class="idx-b" id="idx-b">Índice</button>
@@ -528,7 +536,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   var GP={oportunidade:['#b3201a','#3a0d0b'],lazer:['#1f78c8','#0b2f55'],milagre:['#5b6b7d','#1a232d'],politica:['#6a4fa8','#241a42'],cidade:['#c9892a','#3d2608']};
   var VC=['cidade','lazer','milagre','oportunidade','politica'];
   $('v-c').innerHTML=VC.map(function(c){return '<button type="button" data-c="'+c+'" aria-pressed="'+(c===vcat)+'">'+N[c]+'</button>'}).join('');
-  var LP=[new Path2D('M0 38C0 16 8 8 19 6V90L0 79Z'),new Path2D('M22 30V24C22 12 32 4 46 4H72C90 4 100 14 100 30ZM27 30V14C27 9 40 9 40 14V30ZM60 30V14C60 9 78 9 78 14V30Z'),new Path2D('M22 33H40L83 67V33H100V84L83 94L40 62V100L22 90Z')];
+  var LP=[new Path2D('M72 395V130C72 80 105 52 160 52C215 52 240 68 265 82C290 68 315 52 370 52C415 52 437 85 437 130V195L375 168V158A42.5 42.5 0 0 0 290 158V250L222 215V158A42.5 42.5 0 0 0 138 158V432Z'),new Path2D('M142 198L375 325V205L437 230V425L420 433L205 312V470L142 435Z')];
   function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
   function linhas(txt,fs,maxW){
     cx.font='700 '+fs+'px Poppins, sans-serif';var ws=txt.split(/\s+/),ls2=[],l='';
@@ -540,7 +548,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     var gr=cx.createLinearGradient(0,0,W*.5,H);gr.addColorStop(0,g[0]);gr.addColorStop(1,g[1]);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
     if(vimg){var r=Math.max(W/vimg.width,H/vimg.height),w=vimg.width*r,h=vimg.height*r;cx.drawImage(vimg,(W-w)/2,(H-h)/2,w,h)}
     var ov=cx.createLinearGradient(0,0,0,H);ov.addColorStop(0,'rgba(0,0,0,.35)');ov.addColorStop(.28,'rgba(0,0,0,0)');ov.addColorStop(.58,'rgba(0,0,0,.55)');ov.addColorStop(1,'rgba(0,0,0,.93)');cx.fillStyle=ov;cx.fillRect(0,0,W,H);
-    cx.save();cx.translate(56,56);cx.scale(1.5,1.5);cx.fillStyle='#fff';cx.fill(LP[0]);cx.fill(LP[1],'evenodd');cx.fill(LP[2]);cx.restore();
+    cx.save();cx.translate(60,56);cx.scale(.42,.42);cx.translate(-72,-52);cx.fillStyle='#fff';cx.fill(LP[0]);cx.fill(LP[1]);cx.restore();
     var fs=88,ln;do{ln=linhas(txt,fs,940);fs-=4}while((ln.length>5||fs>=48&&ln.length>4&&fs>72)&&fs>44);fs+=4;ln=linhas(txt,fs,940);
     var lh=fs*1.14,chipsY=1250,hb=chipsY-56,ht=hb-ln.length*lh;
     cx.fillStyle='#fff';cx.textBaseline='top';cx.font='700 '+fs+'px Poppins, sans-serif';ln.forEach(function(l,i){cx.fillText(l,70,ht+i*lh)});
@@ -572,15 +580,18 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
   /* abertura */
   var intro=$('intro'),svg=$('inSvg'),saiu=false,MAPA=[[28.66,100.0],[31.88,93.9],[33.91,93.12],[34.69,90.96],[35.59,89.47],[38.09,87.67],[40.3,85.76],[41.14,83.42],[41.8,82.7],[42.51,80.55],[42.75,77.5],[42.99,76.18],[44.12,73.19],[45.68,72.05],[45.08,68.34],[44.84,67.44],[41.91,58.59],[39.53,58.83],[38.69,55.48],[37.44,53.62],[38.39,53.08],[39.05,53.26],[40.06,53.08],[41.32,52.18],[43.23,51.35],[43.59,50.81],[44.54,50.33],[44.96,49.67],[45.86,49.61],[48.36,48.47],[49.32,48.71],[50.04,47.94],[51.83,48.17],[52.54,47.94],[53.86,48.23],[54.39,48.77],[55.53,48.23],[56.42,48.23],[57.26,47.88],[58.45,48.17],[60.66,47.34],[61.44,46.5],[63.29,45.72],[64.36,44.17],[65.56,43.81],[67.53,41.77],[68.31,40.34],[68.25,39.38],[68.6,38.78],[69.8,38.06],[71.71,38.42],[72.66,34.23],[73.56,29.62],[82.99,33.63],[87.05,34.59],[87.59,31.12],[82.04,28.85],[81.92,28.73],[78.34,27.29],[73.14,25.43],[63.65,22.98],[60.3,22.32],[60.01,22.44],[58.57,21.3],[55.89,19.45],[54.63,19.15],[43.83,13.46],[44.18,12.87],[41.91,11.73],[41.8,11.85],[39.17,9.34],[39.77,8.32],[35.82,5.39],[34.39,4.97],[34.81,3.05],[30.09,1.97],[29.97,0.0],[29.73,0.66],[29.08,0.9],[29.02,1.86],[28.36,2.03],[28.54,2.87],[28.0,3.35],[26.75,3.71],[26.09,3.35],[25.44,3.95],[24.66,5.86],[26.27,6.28],[26.63,6.88],[26.69,7.9],[27.29,9.16],[27.29,9.87],[28.12,12.21],[28.06,13.11],[26.21,14.48],[24.0,14.96],[22.03,15.92],[20.84,15.68],[20.06,16.22],[18.87,16.46],[17.91,15.26],[17.14,15.5],[16.36,15.32],[15.46,15.56],[14.15,15.26],[12.24,16.04],[11.05,15.68],[7.58,19.99],[0.0,33.15],[1.02,33.27],[2.45,33.09],[3.64,33.57],[4.12,33.51],[5.02,34.59],[6.45,34.53],[7.58,35.13],[9.14,35.19],[11.23,36.51],[13.73,36.51],[16.18,35.49],[17.67,35.25],[18.33,34.83],[19.46,35.01],[16.3,38.3],[18.51,40.04],[21.67,42.91],[24.78,44.46],[23.82,45.12],[23.05,45.9],[23.47,47.4],[23.76,54.64],[23.94,55.24],[22.09,56.31],[22.87,57.81],[20.06,59.31],[20.36,59.84],[21.79,60.44],[20.3,63.85],[19.76,65.89],[18.39,68.46],[18.39,69.6],[17.79,70.32],[16.0,69.78],[15.52,71.04],[14.45,71.21],[14.57,72.23],[15.52,73.61],[15.76,74.75],[16.78,76.84],[17.02,77.68],[17.61,78.4],[19.52,78.93],[20.06,80.31],[20.24,82.53],[20.18,84.02],[19.17,86.42],[18.99,87.67],[17.85,89.71],[17.61,91.32],[28.66,100.0]],ASP=[87.59, 100.0];
   function layout(){
-    var W=innerWidth,H=innerHeight,cx=W/2,cy=H*.42,S=Math.min(W*.8,H*.5)/Math.max(ASP[0],ASP[1])*1.0;
-    var mw=ASP[0]*S,mh=ASP[1]*S,ox=cx-mw/2,oy=cy-mh/2;
+    var W=innerWidth,H=innerHeight,cy=H*.4;
+    var hh=Math.min(H*.34,W*.88/1.9),S=hh/Math.max(ASP[0],ASP[1]),mw=ASP[0]*S,mh=ASP[1]*S;
+    var lk=hh*.95/418,lw=365*lk+26*lk*.9,gap=hh*.12,tot=mw+gap+lw,gx=(W-tot)/2;
+    var ox=gx,oy=cy-mh/2;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     $('mapa').setAttribute('d','M'+MAPA.map(function(p){return (ox+p[0]*S).toFixed(1)+' '+(oy+p[1]*S).toFixed(1)}).join('L')+'Z');
-    var u=Math.max(mw,mh)*.16,y=cy,x0=-10,pts='M'+x0+' '+y+'H'+(cx-mw*.62);
+    $('mapG').style.setProperty('--dx',(W/2-(ox+mw/2))+'px');
+    var cx=W/2,u=Math.max(mw,mh)*.16,y=cy,pts='M-10 '+y+'H'+(cx-mw*.62);
     function bat(x,a){return 'L'+(x-u*.9)+' '+y+'L'+(x-u*.6)+' '+(y-u*.12*a)+'L'+(x-u*.35)+' '+y+'L'+(x-u*.2)+' '+(y+u*.15*a)+'L'+x+' '+(y-u*1.1*a)+'L'+(x+u*.22)+' '+(y+u*.5*a)+'L'+(x+u*.4)+' '+y+'L'+(x+u*.8)+' '+(y-u*.2*a)+'L'+(x+u*1.2)+' '+y}
     pts+=bat(cx-mw*.38,.8)+'H'+(cx-mw*.12)+bat(cx+mw*.08,1.6)+'H'+(W+10);
     $('ecg').setAttribute('d',pts);
-    var l=$('lgIn'),k=mw*.46/100;l.setAttribute('transform','translate('+(cx-50*k)+' '+(cy-52*k)+') scale('+k+')');
+    $('lgIn').setAttribute('transform','translate('+(gx+mw+gap)+' '+(cy-hh*.95/2-0)+') scale('+lk+')');
   }
   layout();
   function sai(rapido){
@@ -588,7 +599,7 @@ dialog.ind{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);margi
     intro.classList.add('fim');setTimeout(function(){intro.remove()},rapido?550:760);
   }
   $('pular').addEventListener('click',function(){sai(true)});
-  setTimeout(function(){sai(false)},reduz?900:5300);
+  setTimeout(function(){sai(false)},reduz?900:5900);
 })();
 </script>
 </body>
